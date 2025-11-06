@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Blanco Floral</title>
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Axios CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <header class="header">
+        @include('components.header')
+    </header>
+    <!-- ...existing code... -->
+    <main class="main-hero">
+    <h1 class="banners-header col-12">Prosper Florist - Blanco Floral</h1>
+        <a href="/prosper-florist-flower-delivery/occasions/fourth-of-july/">
+              <img src="{{ asset('assets/banner-main-page.png') }}" alt="Main Banner" class="main-banner-img" />
+        </a>
+
+    <h1 class="banners-header mt-4 col-12">Flower Delivery in Prosper, TX</h1>
+        <div class="menu-section">
+            <div class="menu-title-row itemListings-subheader col-12">
+                <h3 class=" itemListings-subheader col-12">Browse Designs
+                    <div class="clearfix d-block d-sm-none"></div>
+                    <a class="itemListings-subheaderLink" href="/prosper-florist-flower-delivery">
+                        See all flowers <i class="fa fa-arrow-circle-right"></i>
+                    </a>
+                </h3>
+            </div>
+            <div class="menu-bar">
+                <div class="search_bar col-12 col-md-3">
+                    <div class="col-12">
+                        <form class="menu-search">
+                            <div class="form-input">
+                                <i class="fa fa-search search-icon" aria-hidden="true"></i>
+                                <input type="text" placeholder="Search Catalog" class="search-input" />
+                            </div>
+                            <button type="submit" class="search-btn">Go</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="bar-quick_select col-12 col-md-9 d-none d-sm-block">
+                    <div>
+                        <span class="bar-helper_text">BROWSE BY:</span>
+                        <ul id="flower-filter" class="bar-flower_select">
+
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <section class="product-list">
+            <div class="products-grid">
+                @foreach ($lstProducts as $product)
+                <div class="product-item">
+                    <img src="{{ $product->product_image_url }}" alt="Product 1">
+                    <div class="product-detail">
+                        <div class="product-price">${{ $product->standard_price }}</div>
+                        <div class="product-name">{{ $product->product_name }}</div>
+                        <span class="product-btn"><i class="fa fa-truck"
+                                style="margin-right:8px;transform:scaleX(-1);"></i> NEXT-DAY DELIVERY</span>
+                    </div>
+                </div>
+                @endforeach
+            </div>
+            <h3 class="itemListings-subheader col-12">
+                <a class="itemListings-subheaderLink float-end" href="/prosper-florist-flower-delivery">
+                    See all flowers <i class=" fa fa-arrow-circle-right"></i>
+                </a>
+            </h3>
+        </section>
+    </main>
+    <section id="super-footer-main">
+        @include('components.footer-main')
+    </section>
+    <script src="{{ asset('js/productApi.js') }}"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', async function() {
+        await fetchOptions("https://blancofloral.shop/api/home");
+        renderFlowerFilters(window.productOptions.lstShoppingOptionFilters || [], "flower-filter");
+    });
+    </script>
+</body>
+
+</html>
+<script src="{{ asset('js/main.js') }}"></script>
