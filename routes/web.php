@@ -26,3 +26,11 @@ Route::get('/prosper-florist-flower-delivery', [ProductController::class, 'loadP
 Route::get('/signup', function () {
     return view('signup');
 })->name('signup');
+
+Route::get('/privacy', function () {
+    return view('privacy');
+})->name('privacy');
+
+Route::get('/terms-of-service', function () {
+    return view('terms-of-service');
+})->name('terms-of-service');

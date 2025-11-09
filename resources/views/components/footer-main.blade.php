@@ -553,18 +553,8 @@
         </a>
         <span>·</span>
 
-        <a class="copyright__link" href="https://blancofloral.com/privacy-policy/">
+        <a class="copyright__link" href="https://blancofloral.com/privacy/">
             Privacy Policy
-        </a>
-        <span>·</span>
-
-        <a class="copyright__link" href="https://blancofloral.com/accessibility-statement/">
-            Accessibility
-        </a>
-        <span>·</span>
-
-        <a class="copyright__link" href="https://blancofloral.com/sitemap/">
-            Sitemap
         </a>
         <p class="copyright__all-rights-reserved">All Rights Reserved ©</p>
     </div>
